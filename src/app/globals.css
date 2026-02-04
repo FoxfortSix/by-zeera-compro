@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  /* Fresh Pastel Palette (Heygirl Refined) */
+  --background: #FAF0E6; /* Linen (Richer Cream) */
+  --foreground: #3D342B; /* Deep Warm Charcoal */
+  
+  /* Brand Colors */
+  --color-brand-primary: #FFB7C5; /* Cherry Blossom Pink (Soft & Fresh) */
+  --color-brand-secondary: #C1E1C1; /* Pastel Mint/Sage */
+  --color-brand-accent: #FFFACD; /* Lemon Chiffon */
+  
+  /* Legacy/Utility mappings */
+  --color-brand-cream: var(--background);
+  --color-brand-pink: var(--color-brand-primary);
+  --color-brand-olive: var(--color-brand-secondary);
+  --color-brand-beige: #F0EAD6; /* Eggshell */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-secondary: var(--color-brand-secondary);
+  --color-brand-accent: var(--color-brand-accent);
+  
+  /* Compatibility mappings */
+  --color-cream: var(--background);
+  --color-pink: var(--color-brand-primary);
+  --color-olive: var(--color-brand-secondary);
+  --color-beige: var(--color-brand-beige);
+
+  --font-display: var(--font-playfair-display);
+  --font-sans: var(--font-poppins);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Enforce light theme */
+    --background: #FDFBF7; 
+    --foreground: #3D342B;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.shadow-brutalist {
+  /* Using hard black for true brutalist contrast */
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
